@@ -1,0 +1,69 @@
+# SafeDocTools — Full machine-readable guide
+
+Canonical origin: https://safedoctools.online/
+
+## Purpose
+SafeDocTools is an independent static website for browser-based image and document preparation. It does not provide an application backend, account database, or file-upload endpoint. Supported image operations are processed locally in the user's browser.
+
+## Main workflows
+- Photo resize and target-KB JPEG/WebP/PNG export.
+- Signature image resizing and background whitening.
+- Name/date banner for photo workflows.
+- ID front/back image sheet preparation.
+- Image format conversion and HEIC conversion where supported.
+- JPEG/PNG DPI metadata insertion.
+- Browser canvas re-encoding that may remove common embedded metadata.
+- Selected PDF workflows that may load optional third-party libraries on demand.
+
+## Privacy and technical qualifications
+- Normal website assets and optional modules may be downloaded from third-party CDNs.
+- Local processing does not protect files from browser extensions, device backups, shared accounts, malware, or other software on the device.
+- Theme and consent preferences may be stored in localStorage; recent outputs may be stored in IndexedDB where implemented.
+- Offline availability depends on cached assets and optional module availability.
+- Re-encoding is not a certified forensic metadata-sanitization process.
+
+## Feature limitations
+- PDF rasterization may export pages as images and can reduce text/searchability.
+- The PDF redaction control is not an interactive secure redaction editor. Do not rely on an overlay or incomplete workflow to permanently redact confidential information.
+- Advanced PDF page ordering, interactive redaction rectangles, robust crop/pinch UI, AI background segmentation, a complete passport preset catalogue, and full batch conversion are not production-complete until separately implemented and tested.
+- DPI metadata does not change pixel dimensions or guarantee acceptance by a portal.
+- Browser support, memory limits and output quality vary by device and source file.
+
+## Official requirements
+Presets for exams, passports, visas and other applications are illustrative starting points only. SafeDocTools is not affiliated with any government, recruitment board, passport authority, embassy or examination provider. Users must check the latest instructions from the receiving authority.
+
+## Public URLs
+https://safedoctools.online/
+https://safedoctools.online/compress-image-to-20kb.html
+https://safedoctools.online/compress-image-to-50kb.html
+https://safedoctools.online/compress-image-to-100kb.html
+https://safedoctools.online/compress-image-to-200kb.html
+https://safedoctools.online/compress-image-to-500kb.html
+https://safedoctools.online/signature-resizer.html
+https://safedoctools.online/photo-with-name-and-date-maker.html
+https://safedoctools.online/upsc-photo-signature-resizer.html
+https://safedoctools.online/ssc-photo-signature-resizer.html
+https://safedoctools.online/kerala-psc-photo-resizer.html
+https://safedoctools.online/passport-size-photo-maker.html
+https://safedoctools.online/compress-pdf-to-200kb.html
+https://safedoctools.online/images-to-pdf.html
+https://safedoctools.online/redact-pdf-offline.html
+https://safedoctools.online/id-card-front-back-merger.html
+https://safedoctools.online/heic-to-jpg.html
+https://safedoctools.online/300-dpi-image-converter.html
+https://safedoctools.online/image-to-jpg.html
+https://safedoctools.online/png-to-jpg.html
+https://safedoctools.online/jpg-to-png.html
+https://safedoctools.online/remove-image-metadata.html
+https://safedoctools.online/resize-image-to-300x300.html
+https://safedoctools.online/about.html
+https://safedoctools.online/privacy-policy.html
+https://safedoctools.online/terms-of-service.html
+https://safedoctools.online/disclaimer.html
+https://safedoctools.online/contact.html
+
+## Indexing
+- Sitemap: https://safedoctools.online/sitemap.xml
+- Robots: https://safedoctools.online/robots.txt
+- IndexNow key verification: https://safedoctools.online/9f3a7c2e6b1d4a8f0c5e9b2d7a6f1c83.txt
+- IndexNow submission script: scripts/ping-indexnow.js (run manually after deployment with Node.js).
