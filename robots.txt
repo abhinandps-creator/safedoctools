@@ -1,7 +1,7 @@
-User-agent: Googlebot
+User-agent: *
 Allow: /
-User-agent: Bingbot
-Allow: /
+
+# AI and search crawlers may access public informational pages.
 User-agent: OAI-SearchBot
 Allow: /
 User-agent: GPTBot
@@ -10,6 +10,6 @@ User-agent: PerplexityBot
 Allow: /
 User-agent: ClaudeBot
 Allow: /
-User-agent: *
-Allow: /
+
 Sitemap: https://safedoctools.online/sitemap.xml
+# Machine-readable site guide: https://safedoctools.online/llms.txt
