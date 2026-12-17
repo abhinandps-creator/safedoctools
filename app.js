@@ -78,7 +78,7 @@ $("#fileInput").addEventListener("change",e=>chooseFile(e.target.files));
 $("#clearBtn").addEventListener("click",()=>{state.file=null;state.files=[];state.image=null;clearOutput();if(state.originalUrl){URL.revokeObjectURL(state.originalUrl);state.originalUrl=null}$("#fileInput").value="";$("#previewWrap").hidden=true;$("#previewWrap").classList.add("hidden");$("#dropZone").classList.remove("hidden");$("#comparison").hidden=true;$("#beforeImage").removeAttribute("src");$("#afterImage").removeAttribute("src");$("#fileName").textContent="Preview";$("#originalStats").textContent="—";$("#outputStats").textContent="Not processed";$("#savedStats").textContent="—";if($("#tipSupportCard"))$("#tipSupportCard").hidden=true;setStatus("Waiting for a file")});
 ["dragenter","dragover"].forEach(n=>document.addEventListener(n,e=>{e.preventDefault();$("#dropZone").classList.add("drag")}));
 ["dragleave","drop"].forEach(n=>document.addEventListener(n,e=>{e.preventDefault();$("#dropZone").classList.remove("drag")}));
-document.addEventListener("drop",e=>{const f=e.dataTransfer?.files?.[0];if(f)chooseFile(f)});
+document.addEventListener("drop",e=>{const files=e.dataTransfer?.files;if(files?.length)chooseFile(files)});
 document.addEventListener("paste",e=>{const f=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith("image/"));if(f)chooseFile(f.getAsFile())});
 $("#compareSlider").addEventListener("input",e=>$("#afterClip").style.width=e.target.value+"%");
 document.querySelectorAll("[data-kb]").forEach(b=>b.addEventListener("click",()=>$("#targetKB").value=b.dataset.kb));
