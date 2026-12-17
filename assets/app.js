@@ -87,7 +87,7 @@ document.addEventListener("drop",e=>{const files=e.dataTransfer?.files;if(files?
 document.addEventListener("paste",e=>{const f=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith("image/"));if(f)chooseFile(f.getAsFile())});
 $("#compareSlider").addEventListener("input",e=>$("#afterClip").style.width=e.target.value+"%");
 document.querySelectorAll("[data-kb]").forEach(b=>b.addEventListener("click",()=>$("#targetKB").value=b.dataset.kb));
-const presets={upsc:[350,350,50],"ssc":[140,60,20],kerala:[150,200,30],passport:[600,600,200],usvisa:[600,600,240],signature:[140,60,20],ibps:[200,230,50],neet:[200,230,50],rrb:[200,230,50],schengen:[600,600,240],"20kb":[600,600,20],"50kb":[600,600,50]};
+const presets={upsc:[350,350,50],"ssc":[200,230,50],kerala:[150,200,30],passport:[600,600,200],usvisa:[600,600,240],signature:[140,60,20],ibps:[200,230,50],neet:[200,230,50],rrb:[200,230,50],schengen:[413,531,240],"20kb":[600,600,20],"50kb":[600,600,50]};
 document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{const p=presets[b.dataset.preset];if(p){$("#outWidth").value=p[0];$("#outHeight").value=p[1];$("#targetKB").value=p[2];if(b.dataset.preset==="signature")$("#toolSelect").value="signature";setStatus("Preset applied — verify current portal requirements.")}}));
 function setToolMode(mode){const select=$("#toolSelect");if(select&&[...select.options].some(o=>o.value===mode)){select.value=mode;setStatus(`Selected: ${select.options[select.selectedIndex].text}`)}}
 $("#toolSelect").addEventListener("change",e=>setStatus(`Selected: ${e.target.options[e.target.selectedIndex].text}`));
