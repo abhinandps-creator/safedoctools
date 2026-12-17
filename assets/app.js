@@ -130,14 +130,14 @@ async function imagesToPdf(){
  const {PDFDocument}=await loadPdfLib(),pdf=await PDFDocument.create();
  for(const f of files){let bytes=await f.arrayBuffer(),kind=f.type;
   if(/heic|heif/i.test(f.name+" "+kind)){const mod=await loadHeic(),fn=mod.default||mod,converted=await fn({blob:f,toType:"image/jpeg",quality:.92});bytes=await (Array.isArray(converted)?converted[0]:converted).arrayBuffer();kind="image/jpeg";}
-  let embedded;if(kind==="image/png")embedded=await pdf.embedPng(bytes);else if(kind==="image/jpeg"||kind==="image/jpg")embedded=await pdf.embedJpg(bytes);else{const {im}=await loadImage(f);const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);embedded=await pdf.embedJpg(await (await canvasBlob(c,"image/jpeg",.92)).arrayBuffer());}
+  let embedded;if(kind==="image/png")embedded=await pdf.embedPng(bytes);else if(kind==="image/jpeg"||kind==="image/jpg")embedded=await pdf.embedJpg(bytes);else{const {im,url}=await loadImage(f);const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);URL.revokeObjectURL(url);embedded=await pdf.embedJpg(await (await canvasBlob(c,"image/jpeg",.92)).arrayBuffer());}
   const page=pdf.addPage([embedded.width,embedded.height]);page.drawImage(embedded,{x:0,y:0,width:embedded.width,height:embedded.height});
  }
  const blob=new Blob([await pdf.save()],{type:"application/pdf"});$("#outputStats").textContent=fmt(blob.size);downloadBlob(blob,"images-to-pdf.pdf");setStatus("Created PDF from "+files.length+" image(s).");
 }
 async function mergeIdImages(){
  const files=state.files.length?state.files:[state.file];if(files.length!==2)throw new Error("Select exactly two images together: front first, back second.");
- const loaded=await Promise.all(files.map(async f=>{const {im}=await loadImage(f);return im;}));
+ const loaded=await Promise.all(files.map(async f=>{const {im,url}=await loadImage(f);URL.revokeObjectURL(url);return im;}));
  const maxWidth=Math.max(...loaded.map(im=>im.naturalWidth)),scale=Math.min(1,1200/maxWidth),width=Math.max(1,Math.round(maxWidth*scale)),gap=24;
  const sizes=loaded.map(im=>({w:Math.max(1,Math.round(im.naturalWidth*scale)),h:Math.max(1,Math.round(im.naturalHeight*scale))}));
  const height=sizes.reduce((sum,s)=>sum+s.h,0)+gap,canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
