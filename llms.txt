@@ -44,6 +44,16 @@ Illustrative starting templates are provided for UPSC, SSC, banking, RRB, NEET, 
 - https://safedoctools.online/disclaimer.html
 - https://safedoctools.online/contact.html
 
+## Additional public image guides
+- https://safedoctools.online/compress-image-to-100kb.html — Compress Image to 100 KB
+- https://safedoctools.online/compress-image-to-200kb.html — Compress Image to 200 KB
+- https://safedoctools.online/compress-image-to-500kb.html — Compress Image to 500 KB
+- https://safedoctools.online/image-to-jpg.html — Convert Image to JPG
+- https://safedoctools.online/png-to-jpg.html — PNG to JPG Converter
+- https://safedoctools.online/jpg-to-png.html — JPG to PNG Converter
+- https://safedoctools.online/remove-image-metadata.html — Remove Common Image Metadata
+- https://safedoctools.online/resize-image-to-300x300.html — Resize Image to 300 × 300
+
 ## Guidance
 - Tool presets are illustrative only; current official instructions take priority.
 - Never treat an unimplemented workflow as an available production feature.
