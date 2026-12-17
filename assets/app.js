@@ -1,33 +1,38 @@
 const $=s=>document.querySelector(s);
 const state={file:null,image:null,output:null,outputBlob:null,outputUrl:null,originalUrl:null,history:[]};
 const toolNames=[
-["Photo resizer & KB compressor","Resize to exact pixels and search JPEG/WebP quality against a target size.","▧"],
-["Indian exam presets","Starting templates for UPSC, SSC, banking, railways and state PSC workflows.","▣"],
-["Passport & visa presets","Square and portrait photo templates for common document formats.","◎"],
-["Name & date stamp","Add a clean candidate-name and date-of-photo banner.","T"],
-["Touch-friendly crop workflow","Use browser-native crop preview, rotation and output aspect controls.","⌗"],
-["Signature background whitener","Threshold paper background toward white and strengthen ink contrast.","✎"],
-["Signature & thumbprint sizes","Prepare common 140×60, 240×80 and 200×100 pixel outputs.","▤"],
-["ID front/back sheet","Place two ID scans on a printable A4 canvas, vertically or side-by-side.","▥"],
-["AI background removal","Optional browser background segmentation module, loaded only on request.","✧"],
-["PDF size reducer","Rebuild PDF pages as compressed raster images for smaller output.","▧"],
-["Images to single PDF","Combine multiple images into a PDF locally.","▤"],
-["PDF to JPG / PNG","Render PDF pages to images and optionally bundle them in ZIP.","▦"],
-["Merge PDFs","Combine selected PDFs in their chosen order.","▧"],
-["Split & rotate PDF pages","Extract selected page ranges and rotate pages.","⤾"],
-["Permanent PDF blackout","Rasterize redacted pages so covered content is not retained as selectable text.","▰"],
-["HEIC to JPG / PNG","Convert iPhone HEIC images using an optional browser library.","◈"],
-["Batch image format converter","Convert PNG, WebP, AVIF and JPEG files; ZIP support is optional.","⇄"],
-["EXIF & GPS scrubber","Canvas re-encoding removes embedded image metadata.","⌖"],
-["DPI metadata injector","Write JFIF density or PNG pHYs metadata without resampling pixels.","◉"],
-["Before/after comparison","Inspect the processed result with a draggable comparison divider.","⇆"],
-["Local recent history","Keep recent output blobs in IndexedDB on this device only.","◷"],
-["Privacy status monitor","Show local-processing status; no file upload endpoint is used.","◇"],
-["Dark & light themes","Switch between persistent dark and light interfaces.","☾"],
-["Paste & drag-and-drop","Paste images or drop supported files into the workspace.","＋"],
-["Ad placement safe zones","Reserved, non-overlapping ad space with fixed minimum height.","▱"]
+{title:"Photo resizer & KB compressor",description:"Resize an image to custom pixels and reduce it toward a target KB size.",category:"photos",group:"Photos & signatures",icon:"▧",url:"#workspace",mode:"image",working:true},
+{title:"UPSC photo & signature setup",description:"Start with an editable photo preset. Confirm the current UPSC notice before submitting.",category:"exam",group:"Exam & ID",icon:"▣",url:"/upsc-photo-signature-resizer.html",mode:"image",working:true},
+{title:"SSC photo & signature setup",description:"Prepare a starting size for SSC uploads, then verify the official application rules.",category:"exam",group:"Exam & ID",icon:"▣",url:"/ssc-photo-signature-resizer.html",mode:"image",working:true},
+{title:"Kerala PSC photo resizer",description:"A quick starting preset for Kerala PSC photo preparation. Always check the active notification.",category:"exam",group:"Exam & ID",icon:"◎",url:"/kerala-psc-photo-resizer.html",mode:"image",working:true},
+{title:"Passport-size photo maker",description:"Create a square photo output and adjust dimensions to the destination's current specifications.",category:"photos",group:"Photos & signatures",icon:"◎",url:"/passport-size-photo-maker.html",mode:"image",working:true},
+{title:"Signature background whitener",description:"Lighten a pale paper background and increase contrast before downloading.",category:"photos",group:"Photos & signatures",icon:"✎",url:"/signature-resizer.html",mode:"signature",working:true},
+{title:"Name & date on photo",description:"Add a candidate name and date banner to an image before exporting.",category:"photos",group:"Photos & signatures",icon:"T",url:"/photo-with-name-and-date-maker.html",mode:"stamp",working:true},
+{title:"Compress image to 20 KB",description:"Set a 20 KB target and tune dimensions if the file cannot reach the limit cleanly.",category:"photos",group:"Photos & signatures",icon:"↓",url:"/compress-image-to-20kb.html",mode:"image",working:true},
+{title:"Compress image to 50 KB",description:"Prepare a smaller image with a 50 KB target and inspect image clarity.",category:"photos",group:"Photos & signatures",icon:"↓",url:"/compress-image-to-50kb.html",mode:"image",working:true},
+{title:"300 DPI image converter",description:"Export an image with 300 DPI metadata. DPI does not change pixel dimensions.",category:"photos",group:"Photos & signatures",icon:"◉",url:"/300-dpi-image-converter.html",mode:"image",working:true},
+{title:"Compress PDF to 200 KB",description:"Experimental PDF rasterization workflow. Check readability and output size carefully.",category:"pdf",group:"PDF tools",icon:"▤",url:"/compress-pdf-to-200kb.html",mode:"pdfcompress",working:false},
+{title:"Images to PDF",description:"The current homepage does not yet expose the complete multi-image PDF workflow.",category:"pdf",group:"PDF tools",icon:"▧",url:"/images-to-pdf.html",mode:"imgtopdf",working:false},
+{title:"HEIC to JPG converter",description:"Convert supported iPhone HEIC images using an optional browser library.",category:"convert",group:"Convert & privacy",icon:"◈",url:"/heic-to-jpg.html",mode:"heic",working:true},
+{title:"ID card front & back merger",description:"Dedicated guide page; the complete two-side layout editor is not yet available.",category:"exam",group:"Exam & ID",icon:"▥",url:"/id-card-front-back-merger.html",mode:"idmerge",working:false},
+{title:"Offline PDF redaction",description:"Do not rely on the current PDF blackout control for redaction; area selection is not implemented.",category:"pdf",group:"PDF tools",icon:"▰",url:"/redact-pdf-offline.html",mode:"pdfredact",working:false}
 ];
-$("#toolCards").innerHTML=toolNames.map((x,i)=>`<article class="tool-card"><span class="glyph">${x[2]}</span><strong>${String(i+1).padStart(2,"0")} · ${x[0]}</strong><p>${x[1]}</p></article>`).join("");
+const categoryLabels={photos:"Photos & signatures",pdf:"PDF tools",convert:"Convert & privacy",exam:"Exam & ID"};
+let activeToolCategory="all";
+function renderTools(){
+ const query=($("#toolSearch")?.value||"").trim().toLowerCase();
+ const filtered=toolNames.filter(t=>(activeToolCategory==="all"||t.category===activeToolCategory)&&(!query||[t.title,t.description,t.group,t.category].join(" ").toLowerCase().includes(query)));
+ $("#toolCards").innerHTML=filtered.map(t=>`<article class="tool-card"><div class="tool-card-top"><span class="glyph">${t.icon}</span><span class="tool-category">${categoryLabels[t.category]}</span></div><strong>${t.title}</strong><p>${t.description}</p><span class="status-note">${t.working?"Available in workspace":"Guide page · workflow not fully available yet"}</span><a class="tool-card-link" href="${t.url}" ${t.url==="#workspace"?`data-open-mode="${t.mode}"`:``}>Open ${t.title.toLowerCase()} <span aria-hidden="true">→</span></a></article>`).join("");
+ $("#resultsCount").textContent=`Showing ${filtered.length} of ${toolNames.length} tools`;
+ $("#emptyResults").classList.toggle("hidden",filtered.length!==0);
+}
+renderTools();
+$("#toolSearch").addEventListener("input",renderTools);
+document.querySelectorAll(".category-tab").forEach(button=>button.addEventListener("click",()=>{
+ activeToolCategory=button.dataset.category;
+ document.querySelectorAll(".category-tab").forEach(b=>b.classList.toggle("active",b===button));
+ renderTools();
+}));
 $("#year").textContent=new Date().getFullYear();
 const theme=()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("sdt-theme",next)}catch{}};
 $("#themeToggle").addEventListener("click",theme);
@@ -51,7 +56,10 @@ $("#compareSlider").addEventListener("input",e=>$("#afterClip").style.width=e.ta
 document.querySelectorAll("[data-kb]").forEach(b=>b.addEventListener("click",()=>$("#targetKB").value=b.dataset.kb));
 const presets={upsc:[350,350,50],"ssc":[140,60,20],kerala:[150,200,30],passport:[600,600,200],usvisa:[600,600,240],signature:[140,60,20]};
 document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{const p=presets[b.dataset.preset];if(p){$("#outWidth").value=p[0];$("#outHeight").value=p[1];$("#targetKB").value=p[2];if(b.dataset.preset==="signature")$("#toolSelect").value="signature";setStatus("Preset applied — verify current portal requirements.")}}));
+function setToolMode(mode){const select=$("#toolSelect");if(select&&[...select.options].some(o=>o.value===mode)){select.value=mode;setStatus(`Selected: ${select.options[select.selectedIndex].text}`)}}
 $("#toolSelect").addEventListener("change",e=>setStatus(`Selected: ${e.target.options[e.target.selectedIndex].text}`));
+try{const requested=sessionStorage.getItem("sdt-tool");if(requested){setToolMode(requested);sessionStorage.removeItem("sdt-tool")}}catch{}
+document.addEventListener("click",e=>{const link=e.target.closest("[data-open-mode]");if(link){e.preventDefault();setToolMode(link.dataset.openMode);$("#workspace").scrollIntoView({behavior:"smooth",block:"start"})}});
 function canvasBlob(canvas,type,quality){return new Promise((res,rej)=>canvas.toBlob(b=>b?res(b):rej(new Error("Canvas export failed.")),type,quality))}
 function stampCanvas(c){if(!$("#stampToggle").checked)return c;const name=$("#candidateName").value.trim(),date=$("#photoDate").value;if(!name&&!date)return c;const h=Math.max(36,Math.round(c.width*.11)),out=document.createElement("canvas");out.width=c.width;out.height=c.height+h;const x=out.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,out.width,out.height);x.drawImage(c,0,0);x.strokeStyle="#222";x.lineWidth=Math.max(1,c.width/600);x.strokeRect(0,0,c.width,c.height);x.fillStyle="#111";x.textAlign="center";x.textBaseline="middle";x.font=`600 ${Math.max(12,Math.round(h*.27))}px Arial`;x.fillText([name,date].filter(Boolean).join("  |  "),out.width/2,c.height+h/2, out.width*.94);return out}
 function whiten(c){const x=c.getContext("2d",{willReadFrequently:true}),d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){const lum=.299*a[i]+.587*a[i+1]+.114*a[i+2];const v=lum>205?255:Math.max(0,Math.round((lum-90)*1.25));a[i]=a[i+1]=a[i+2]=v}x.putImageData(d,0,0)}
