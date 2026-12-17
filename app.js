@@ -60,7 +60,7 @@ document.addEventListener("drop",e=>{const f=e.dataTransfer?.files?.[0];if(f)cho
 document.addEventListener("paste",e=>{const f=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith("image/"));if(f)chooseFile(f.getAsFile())});
 $("#compareSlider").addEventListener("input",e=>$("#afterClip").style.width=e.target.value+"%");
 document.querySelectorAll("[data-kb]").forEach(b=>b.addEventListener("click",()=>$("#targetKB").value=b.dataset.kb));
-const presets={upsc:[350,350,50],"ssc":[140,60,20],kerala:[150,200,30],passport:[600,600,200],usvisa:[600,600,240],signature:[140,60,20],ibps:[200,230,50],neet:[200,230,50],rrb:[200,230,50],schengen:[600,600,240]};
+const presets={upsc:[350,350,50],"ssc":[140,60,20],kerala:[150,200,30],passport:[600,600,200],usvisa:[600,600,240],signature:[140,60,20],ibps:[200,230,50],neet:[200,230,50],rrb:[200,230,50],schengen:[600,600,240],"20kb":[600,600,20],"50kb":[600,600,50]};
 document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{const p=presets[b.dataset.preset];if(p){$("#outWidth").value=p[0];$("#outHeight").value=p[1];$("#targetKB").value=p[2];if(b.dataset.preset==="signature")$("#toolSelect").value="signature";setStatus("Preset applied — verify current portal requirements.")}}));
 function setToolMode(mode){const select=$("#toolSelect");if(select&&[...select.options].some(o=>o.value===mode)){select.value=mode;setStatus(`Selected: ${select.options[select.selectedIndex].text}`)}}
 $("#toolSelect").addEventListener("change",e=>setStatus(`Selected: ${e.target.options[e.target.selectedIndex].text}`));
@@ -90,6 +90,7 @@ function syncStampFields(){if(stampFields)stampFields.hidden=!stampToggle?.check
 stampToggle?.addEventListener("change",syncStampFields);syncStampFields();
 $("#candidateName")?.addEventListener("input",e=>{if($("#uppercaseName")?.checked){const p=e.target.selectionStart;e.target.value=e.target.value.toLocaleUpperCase();e.target.setSelectionRange(p,p)}});
 $("#uppercaseName")?.addEventListener("change",e=>{if(e.target.checked&&$("#candidateName"))$("#candidateName").value=$("#candidateName").value.toLocaleUpperCase()});
+try{const requestedPreset=sessionStorage.getItem("sdt-preset");if(requestedPreset){const p=presets[requestedPreset];if(p){$("#outWidth").value=p[0];$("#outHeight").value=p[1];$("#targetKB").value=p[2];}if(requestedPreset==="signature")$("#toolSelect").value="signature";if(requestedPreset==="stamp"){$("#toolSelect").value="stamp";stampToggle.checked=true;syncStampFields()}if(requestedPreset==="dpi300")$("#dpi").value="300";sessionStorage.removeItem("sdt-preset");setStatus("Page preset loaded — verify the receiving portal requirements.")}}catch{}
 const originalProcess=$("#processBtn").onclick;
 const oldProcess=processImage;
 $("#processBtn").addEventListener("click",()=>{if($("#toolSelect").value==="heic")convertHeic()});
