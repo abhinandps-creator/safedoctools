@@ -22,3 +22,29 @@ Illustrative starting templates are provided for UPSC, SSC, banking, RRB, NEET, 
 - Browser support and memory limits vary by device.
 - Optional modules may need internet access on first use.
 - This project is not affiliated with any government authority.
+## Public landing pages
+- https://safedoctools.online/
+- https://safedoctools.online/compress-image-to-20kb.html
+- https://safedoctools.online/compress-image-to-50kb.html
+- https://safedoctools.online/signature-resizer.html
+- https://safedoctools.online/photo-with-name-and-date-maker.html
+- https://safedoctools.online/upsc-photo-signature-resizer.html
+- https://safedoctools.online/ssc-photo-signature-resizer.html
+- https://safedoctools.online/kerala-psc-photo-resizer.html
+- https://safedoctools.online/passport-size-photo-maker.html
+- https://safedoctools.online/compress-pdf-to-200kb.html
+- https://safedoctools.online/images-to-pdf.html
+- https://safedoctools.online/redact-pdf-offline.html
+- https://safedoctools.online/id-card-front-back-merger.html
+- https://safedoctools.online/heic-to-jpg.html
+- https://safedoctools.online/300-dpi-image-converter.html
+- https://safedoctools.online/about.html
+- https://safedoctools.online/privacy-policy.html
+- https://safedoctools.online/terms-of-service.html
+- https://safedoctools.online/disclaimer.html
+- https://safedoctools.online/contact.html
+
+## Guidance
+- Tool presets are illustrative only; current official instructions take priority.
+- Never treat an unimplemented workflow as an available production feature.
+- Do not assume a target file size or DPI value is universally accepted.
