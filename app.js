@@ -61,6 +61,8 @@ async function chooseFile(fileList){
  const needsImages=tool==="imgtopdf"||tool==="idmerge",needsPdfs=tool==="pdfmerge";
  const singlePdf=tool==="pdfcompress"||tool==="pdfextract",needsHeic=tool==="heic";
  if(needsImages&&files.some(f=>!isImage(f)&&!isHeic(f))){setStatus("Choose image files for this tool.");return}
+ if(tool==="idmerge"&&files.some(f=>!isImage(f)||isHeic(f))){setStatus("Choose two standard JPG, PNG or WebP images for ID merging; HEIC files need conversion first.");return}
+ if(heic&&tool!=="heic"&&tool!=="imgtopdf"&&tool!=="idmerge"){setStatus("Choose HEIC to JPG from the tool list to process this file.");return}
  if((needsPdfs||singlePdf)&&files.some(f=>!isPdf(f))){setStatus(needsPdfs?"Choose PDF files for merging.":"Choose a PDF file for this tool.");return}
  if(needsHeic&&files.some(f=>!isHeic(f))){setStatus("Choose a .heic or .heif image for conversion.");return}
  if(!needsImages&&!needsPdfs&&files.length>1){setStatus("This tool accepts one file at a time.");return}
