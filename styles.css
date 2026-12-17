@@ -45,3 +45,11 @@
 .ad-slot-guide{min-height:250px;margin:26px 0}.editorial-guide{max-width:960px}.editorial-guide>p{max-width:82ch;color:var(--muted);font-size:14px;line-height:1.85}.editorial-guide h3{margin-top:28px}.table-scroll{overflow-x:auto;margin:16px 0 24px}.reference-table{width:100%;border-collapse:collapse;min-width:620px;background:var(--panel);font-size:13px}.reference-table th,.reference-table td{padding:12px;text-align:left;vertical-align:top;border:1px solid var(--line)}.reference-table th{color:var(--text);background:var(--panel2)}.reference-table td{color:var(--muted)}
 
 .workspace-foot #statusText{display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);font-size:11px;color:var(--text)}
+
+/* Static crawlable tool directory and empty preview visibility. */
+.tool-card[hidden],.preview-wrap[hidden]{display:none!important}
+.tool-card{display:flex;flex-direction:column;min-width:0}
+.tool-card h3{font-size:14px;line-height:1.35;margin:12px 0 6px}
+.tool-card-actions{display:grid;gap:8px;margin-top:14px}
+.tool-card-actions .button{width:100%;justify-content:center}
+.tool-card-actions .tool-card-link{display:inline-flex;align-items:center;justify-content:center;min-height:32px;font-size:11px;font-weight:800}
