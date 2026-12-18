@@ -5,7 +5,7 @@ Static, browser-first document utility website intended for GitHub + Cloudflare 
 ## Deploy
 1. Create a GitHub repository and upload the contents of this folder to the repository root.
 2. In Cloudflare Pages, connect the repository.
-3. Framework preset: **None**. Build command: leave empty. Build output directory: `/`.
+3. Framework preset: **None**. Build command: leave empty. Build output directory: `.` (the repository root).
 4. Deploy. The site will first be available on a `pages.dev` hostname.
 5. Purchase `safedoctools.online`, add it in Cloudflare Pages → Custom domains, and follow the DNS instructions.
 6. Once the custom domain is active, verify canonical URLs, sitemap and robots.txt.
