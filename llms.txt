@@ -7,12 +7,12 @@ Canonical website: https://safedoctools.online/
 ## Privacy architecture
 - The application has no file-upload endpoint, application backend, or account database.
 - Supported image workflows use browser APIs and process files locally.
-- Theme and consent preferences may be stored in localStorage; recent outputs may be stored in IndexedDB on the user's device.
+- Theme preference may be stored in localStorage; recent outputs may be stored in IndexedDB on the user's device.
 - Optional PDF, HEIC, ZIP, and AI modules may be loaded from CDNs when selected. CDN requests are network activity, but the user's selected file is processed locally.
 - Offline availability depends on previously cached application assets and optional libraries.
 
 ## Tools
-Photo resizing; target-KB JPEG/WebP compression; signature background whitening; signature sizing; name/date photo banner; image crop/resize workflow; ID front/back sheet preparation; optional AI background removal; PDF size reduction; images-to-PDF; PDF page extraction; PDF merging; PDF page rotation/splitting; PDF rasterization/redaction workflow; HEIC conversion; image format conversion; EXIF removal through canvas re-encoding; JPEG/PNG DPI metadata; before/after comparison; local recent history; privacy status; dark/light theme; clipboard paste; drag-and-drop; ad layout reservation.
+Photo resizing; target-KB JPEG/WebP compression; signature background whitening; signature sizing; name/date photo banner; image crop/resize workflow; ID front/back sheet preparation; optional AI background removal; PDF size reduction; images-to-PDF; PDF page extraction; PDF merging; PDF page rotation/splitting; PDF rasterization/redaction workflow; HEIC conversion; image format conversion; EXIF removal through canvas re-encoding; JPEG/PNG DPI metadata; before/after comparison; local recent history; privacy status; dark/light theme; clipboard paste; drag-and-drop; reserved ad-layout placeholders; no advertising script is currently included in published pages.
 
 ## Presets
 Illustrative starting templates are provided for UPSC, SSC, banking, RRB, NEET, JEE, GATE, selected state PSC workflows, Indian passport, US visa, Schengen, UK and Canada visa photo workflows. Users must verify current requirements with the official receiving authority.
