@@ -43,9 +43,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 $("#year").textContent=new Date().getFullYear();
 const theme=()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("sdt-theme",next)}catch{}};
 $("#themeToggle").addEventListener("click",theme);
-let cookieAccepted=false;try{cookieAccepted=localStorage.getItem("sdt-cookie-consent")==="accepted"}catch{}
-if(!cookieAccepted)$("#cookieBanner")?.classList.remove("hidden");
-$("#acceptCookies")?.addEventListener("click",()=>{try{localStorage.setItem("sdt-cookie-consent","accepted")}catch{}$("#cookieBanner")?.classList.add("hidden")});
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(()=>{});
 const fmt=b=>b<1024?`${b} B`:`${(b/1024).toFixed(1)} KB`;
 function setStatus(s){$("#statusText").textContent=s}
