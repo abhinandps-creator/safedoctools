@@ -20,6 +20,7 @@ There is no application upload endpoint or backend. Optional modules are fetched
 The core image canvas flow, target-size search, JPEG/PNG DPI metadata insertion, image re-encoding, local IndexedDB history, drag/drop, clipboard paste, theme, PWA shell and static SEO/legal pages are implemented as a starter release. Some advanced workflows (multi-file PDF ordering, interactive PDF redaction rectangles, robust crop/pinch UI, AI background segmentation, complete passport preset catalogue, and full batch conversion) are not yet production-complete. Do not advertise those as fully working until they are implemented and tested on target devices. The PDF rasterization workflow currently exports pages as images; the redaction control is not an interactive secure redaction editor.
 
 ## Security and compliance
+- No third-party advertising script is currently included in the published HTML. Keep ad placeholders inert unless a vetted provider, privacy disclosure and applicable consent controls are deliberately configured.
 - Review third-party CDN versions, integrity strategy, license obligations and offline caching before production.
 - Add a certified consent-management platform if serving personalized ads in regions where required.
 - AdSense approval is determined by Google and cannot be guaranteed by this codebase.
