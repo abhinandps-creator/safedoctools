@@ -100,6 +100,18 @@ footer a{color:#d1d5db}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style id="safedoctools-checklist-polish">
+.checklist-section{padding-top:22px}
+.checklist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.checklist-card{display:flex;gap:13px;padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.checklist-card>span{font:700 11px Outfit,sans-serif;color:var(--accent2);padding-top:2px}
+.checklist-card h3{font:700 14px Outfit,sans-serif;margin:0 0 4px}
+.checklist-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}
+.portal-ready{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:99px;background:#D1FAE5;color:#065F46;font-size:10px;font-weight:800}
+html[data-theme=dark] .portal-ready{background:#064E3B;color:#A7F3D0}
+.ad-slot{min-height:90px!important;margin:16px auto!important}
+@media(max-width:680px){.checklist-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="topbar"><a class="brand" href="/"><span class="brand-mark">S</span><span>SafeDoc<span class="muted">Tools</span></span></a><button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="siteNavigation" aria-label="Open navigation"><span></span><span></span><span></span></button><div class="top-actions" id="siteNavigation"><nav aria-label="Main navigation"><a href="#tools">Tools</a><a href="#how-it-works">How it works</a><a href="#privacy">Privacy</a><a href="/about.html">About</a></nav><div class="head-actions"><span class="privacy-pill"><i></i> Files stay on your device</span><button id="themeToggle" class="icon-btn" aria-label="Toggle theme">☼</button><a class="nav-cta" href="#workspace">Start preparing →</a></div></div></header>
@@ -129,7 +141,7 @@ footer a{color:#d1d5db}
 </details><button class="button full top-gap" id="processBtn">Process locally <span>→</span></button><button class="button secondary full" id="downloadBtn" disabled>Download output</button>
 <p class="tiny-note">Preset requirements can change. Confirm dimensions and file limits on the relevant official portal before submitting.</p></aside>
 <div class="canvas-area"><div id="dropZone" class="drop-zone"><input type="file" id="fileInput" accept="image/*,.heic,.heif,.pdf" multiple hidden><div class="upload-icon">＋</div><h3>Drop a file here</h3><p>or <button id="browseBtn" class="inline-link">browse your device</button></p><small>For Images to PDF, ID card merger and PDF merge, select multiple files together. Other tools use one file.</small></div>
-<div class="preview-wrap hidden" id="previewPanel" hidden><div class="preview-top"><strong id="fileName">Preview</strong><button id="clearBtn" class="inline-link">Clear file</button></div><div class="comparison" id="comparison" hidden><img id="beforeImage" alt="Original preview"><div class="after-clip" id="afterClip"><img id="afterImage" alt="Processed preview"></div><input id="compareSlider" type="range" min="0" max="100" value="50" aria-label="Before and after comparison"></div><div class="stats"><div><span>Original</span><strong id="originalStats">—</strong></div><div><span>Output</span><strong id="outputStats">Not processed</strong></div><div><span>Saved</span><strong id="savedStats">—</strong></div></div></div>
+<div class="preview-wrap hidden" id="previewPanel" hidden><div class="preview-top"><strong id="fileName">Preview</strong><span class="portal-ready" id="portalReady" hidden>✓ Portal Ready</span><button id="clearBtn" class="inline-link">Clear file</button></div><div class="comparison" id="comparison" hidden><img id="beforeImage" alt="Original preview"><div class="after-clip" id="afterClip"><img id="afterImage" alt="Processed preview"></div><input id="compareSlider" type="range" min="0" max="100" value="50" aria-label="Before and after comparison"></div><div class="stats"><div><span>Original</span><strong id="originalStats">—</strong></div><div><span>Output</span><strong id="outputStats">Not processed</strong></div><div><span>Saved</span><strong id="savedStats">—</strong></div></div></div>
 <div class="workspace-foot"><span id="statusText">Waiting for a file</span><span>Processing happens in your browser</span></div></div></div></section>
 <div class="ad-slot ad-slot-workspace" aria-label="Advertisement space"></div>
 <section class="section directory-section" id="tools">
@@ -152,6 +164,14 @@ footer a{color:#d1d5db}
 </section>
 <section class="section how-section" id="how-it-works"><div class="eyebrow">A SIMPLE WORKFLOW</div><h2>Three steps. No complicated setup.</h2><div class="steps-grid"><article class="step-card"><span>01</span><h3>Choose a task</h3><p>Search by what you need to do, or select a category such as photo, signature or PDF.</p></article><article class="step-card"><span>02</span><h3>Add your file</h3><p>Select a file from your device. Check the settings requested by the receiving portal.</p></article><article class="step-card"><span>03</span><h3>Process and verify</h3><p>Review the preview, confirm the output size and dimensions, then download your result.</p></article></div></section>
 <section class="section privacy-section" id="privacy"><div class="privacy-card"><div class="privacy-icon">⌑</div><div><div class="eyebrow">PRIVACY BY DESIGN</div><h2>Your files are not our product.</h2><p>Supported image operations run in your browser and selected files are not sent to a SafeDocTools file-upload server. Some optional features load third-party libraries from a content delivery network. Your browser, extensions, device backups and downloads remain outside this website’s control.</p><div class="privacy-points"><span>✓ Browser-based image processing</span><span>✓ No SafeDocTools upload endpoint</span><span>✓ No account needed for core tools</span></div></div></div></section>
+<section class="section checklist-section" id="checklist"><div class="section-heading"><div><div class="eyebrow">BEFORE YOU UPLOAD</div><h2>Exam upload checklist</h2><p class="section-intro">A quick final review for clearer, more reliable submissions.</p></div></div><div class="checklist-grid">
+<article class="checklist-card"><span>01</span><div><h3>Match the official dimensions</h3><p>Check width, height and aspect ratio in the current notification.</p></div></article>
+<article class="checklist-card"><span>02</span><div><h3>Stay within the file-size range</h3><p>Confirm the minimum and maximum KB limits for this exact upload field.</p></div></article>
+<article class="checklist-card"><span>03</span><div><h3>Use the accepted file format</h3><p>Verify whether the portal accepts JPG, PNG or PDF before exporting.</p></div></article>
+<article class="checklist-card"><span>04</span><div><h3>Inspect clarity and crop</h3><p>Make sure facial features and signature strokes remain sharp and complete.</p></div></article>
+<article class="checklist-card"><span>05</span><div><h3>Check name and date rules</h3><p>Add a banner only when the receiving authority explicitly requires it.</p></div></article>
+<article class="checklist-card"><span>06</span><div><h3>Open the downloaded file</h3><p>Review the actual export and keep an unchanged copy of your original.</p></div></article>
+</div></section>
 <section class="section editorial-guide" id="photo-reference-guide">
 <div class="eyebrow">PRACTICAL PHOTO & DOCUMENT GUIDE</div><h2>Prepare application photos and documents carefully</h2>
 <p>Application portals often reject an image for reasons that are easy to overlook: the file is slightly over the size limit, the dimensions are incorrect, the signature is blurred, or the photograph has been cropped too tightly. SafeDocTools is designed to help with common preparation steps in a browser. It is not an exam-board or government service, and its presets are convenience settings rather than official specifications.</p>
