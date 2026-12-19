@@ -46,7 +46,7 @@ $("#themeToggle").addEventListener("click",theme);
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(()=>{});
 const fmt=b=>b<1024?`${b} B`:`${(b/1024).toFixed(1)} KB`;
 function setStatus(s){$("#statusText").textContent=s}
-function clearOutput(){if(state.outputUrl)URL.revokeObjectURL(state.outputUrl);state.outputUrl=null;state.outputBlob=null;state.output=null;$("#downloadBtn").disabled=true;delete $("#downloadBtn").dataset.outputName}
+function clearOutput(){const ready=$("#portalReady");if(ready)ready.hidden=true;if(state.outputUrl)URL.revokeObjectURL(state.outputUrl);state.outputUrl=null;state.outputBlob=null;state.output=null;$("#downloadBtn").disabled=true;delete $("#downloadBtn").dataset.outputName}
 function loadImage(file){return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>resolve({im,url:u});im.onerror=()=>{URL.revokeObjectURL(u);reject(new Error("This image format could not be decoded by this browser."))};im.src=u})}
 async function chooseFile(fileList){
  const files=Array.from(fileList instanceof FileList||Array.isArray(fileList)?fileList:[fileList]).filter(Boolean);
@@ -71,7 +71,7 @@ async function chooseFile(fileList){
  $("#outputStats").textContent="Not processed";$("#savedStats").textContent="—";
  if(needsImages||needsPdfs){$("#comparison").hidden=true;$("#beforeImage").removeAttribute("src");$("#afterImage").removeAttribute("src");$("#previewPanel").hidden=false;$("#previewPanel").classList.remove("hidden");$("#dropZone").classList.add("hidden");setStatus(files.length+" files ready — click Process locally.");return}
  if(pdf||heic){if(state.originalUrl){URL.revokeObjectURL(state.originalUrl);state.originalUrl=null}$("#comparison").hidden=true;$("#beforeImage").removeAttribute("src");$("#afterImage").removeAttribute("src");$("#previewPanel").hidden=false;$("#previewPanel").classList.remove("hidden");$("#dropZone").classList.add("hidden");setStatus(pdf?"PDF selected — choose a PDF tool.":"HEIC selected — choose HEIC to JPG and process locally.");return}
- try{const {im,url}=await loadImage(first);if(state.originalUrl)URL.revokeObjectURL(state.originalUrl);state.originalUrl=url;state.image=im;$("#previewPanel").hidden=false;$("#previewPanel").classList.remove("hidden");$("#dropZone").classList.add("hidden");$("#comparison").hidden=false;$("#beforeImage").src=url;$("#afterImage").src=url;setStatus("Loaded "+im.naturalWidth+" × "+im.naturalHeight+"px")}
+ try{const {im,url}=await loadImage(first);if(state.originalUrl)URL.revokeObjectURL(state.originalUrl);state.originalUrl=url;state.image=im;$("#previewPanel").hidden=false;$("#previewPanel").classList.remove("hidden");$("#dropZone").classList.add("hidden");$("#comparison").hidden=false;const ready=$("#portalReady");if(ready)ready.hidden=false;$("#beforeImage").src=url;$("#afterImage").src=url;setStatus("Loaded "+im.naturalWidth+" × "+im.naturalHeight+"px")}
  catch(e){state.file=null;state.files=[];$("#previewPanel").hidden=true;$("#previewPanel").classList.add("hidden");$("#dropZone").classList.remove("hidden");setStatus(e.message)}
 }
 $("#browseBtn").addEventListener("click",()=>$("#fileInput").click());
@@ -85,6 +85,7 @@ document.addEventListener("paste",e=>{const f=[...(e.clipboardData?.items||[])].
 $("#compareSlider").addEventListener("input",e=>$("#afterClip").style.width=e.target.value+"%");
 document.querySelectorAll("[data-kb]").forEach(b=>b.addEventListener("click",()=>$("#targetKB").value=b.dataset.kb));
 const presets={upsc:[350,350,50],"ssc":[200,230,50],kerala:[150,200,30],passport:[600,600,200],usvisa:[600,600,240],signature:[140,60,20],ibps:[200,230,50],neet:[200,230,50],rrb:[200,230,50],schengen:[413,531,240],"20kb":[600,600,20],"50kb":[600,600,50]};
+document.querySelectorAll(".goal-card[data-preset]").forEach(button=>button.addEventListener("click",()=>{document.querySelector("#workspace")?.scrollIntoView({behavior:"smooth",block:"start"});}));
 document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{const p=presets[b.dataset.preset];if(p){$("#outWidth").value=p[0];$("#outHeight").value=p[1];$("#targetKB").value=p[2];if(b.dataset.preset==="signature")$("#toolSelect").value="signature";setStatus("Preset applied — verify current portal requirements.")}}));
 function setToolMode(mode){const select=$("#toolSelect");if(select&&[...select.options].some(o=>o.value===mode)){select.value=mode;setStatus(`Selected: ${select.options[select.selectedIndex].text}`)}}
 $("#toolSelect").addEventListener("change",e=>setStatus(`Selected: ${e.target.options[e.target.selectedIndex].text}`));
