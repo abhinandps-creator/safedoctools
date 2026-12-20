@@ -25,13 +25,13 @@ jobs:
           node --check sw.js
       - name: Verify app bundles match
         run: cmp --silent app.js assets/app.js
-      - name: Reject removed ad and consent code
+      - name: Verify advertising requires consent
         run: |
           if ! grep -q 'read()?.marketing' cookie-consent.js; then
-  echo "Advertising loader must require marketing consent."
-  exit 1
-fi
-if grep -R -n -E 'abscloud[.]org|sdt-cookie-consent|cookieBanner' --include='*.html' --include='*.js' --exclude='cookie-consent.js' .; then
+            echo "Advertising loader must require marketing consent."
+            exit 1
+          fi
+          if grep -R -n -E 'abscloud[.]org|sdt-cookie-consent|cookieBanner' --include='*.html' --include='*.js' --exclude='cookie-consent.js' .; then
             echo "Unexpected direct third-party advertising or obsolete consent-banner code remains."
             exit 1
           fi
