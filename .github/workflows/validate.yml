@@ -27,8 +27,12 @@ jobs:
         run: cmp --silent app.js assets/app.js
       - name: Reject removed ad and consent code
         run: |
-          if grep -R -n -E 'abscloud[.]org|sdt-cookie-consent|cookieBanner' --include='*.html' --include='*.js' .; then
-            echo "Unexpected third-party advertising or obsolete consent-banner code remains."
+          if ! grep -q 'read()?.marketing' cookie-consent.js; then
+  echo "Advertising loader must require marketing consent."
+  exit 1
+fi
+if grep -R -n -E 'abscloud[.]org|sdt-cookie-consent|cookieBanner' --include='*.html' --include='*.js' --exclude='cookie-consent.js' .; then
+            echo "Unexpected direct third-party advertising or obsolete consent-banner code remains."
             exit 1
           fi
       - name: Validate sitemap URLs and canonical tags
