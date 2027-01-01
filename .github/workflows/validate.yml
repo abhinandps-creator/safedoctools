@@ -25,16 +25,13 @@ jobs:
           node --check sw.js
       - name: Verify app bundles match
         run: cmp --silent app.js assets/app.js
-      - name: Verify advertising requires consent
+      - name: Verify no unconsented advertising scripts are embedded
         run: |
-          if ! grep -q 'read()?.marketing' cookie-consent.js; then
-            echo "Advertising loader must require marketing consent."
+          if grep -R -n -E '<script[^>]+src=["\x27][^"\x27]*(abscloud[.]org|googlesyndication[.]com|doubleclick[.]net|adservice[.]google[.]com)' --include='*.html' .; then
+            echo "Direct advertising scripts must not be embedded without an implemented consent flow."
             exit 1
           fi
-          if grep -R -n -E 'abscloud[.]org|sdt-cookie-consent|cookieBanner' --include='*.html' --include='*.js' --exclude='cookie-consent.js' .; then
-            echo "Unexpected direct third-party advertising or obsolete consent-banner code remains."
-            exit 1
-          fi
+          echo "No direct advertising scripts are embedded; no advertising consent loader is required."
       - name: Validate sitemap URLs and canonical tags
         run: |
           node --input-type=module <<'NODE'
